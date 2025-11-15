@@ -1,0 +1,71 @@
+<div [class]="'inner-content' + (mitienda?' fondoverde':'')">
+  <div class="cerrar" (click)="cierra()">X</div>
+  <div *ngIf="unprod.imagenes!==''">
+    <div class="divmarcofoto">
+      <swiper-container [zoom]="true">
+        <swiper-slide>
+          <div class="swiper-zoom-container">
+            <img [src]="fotomarco" alt="" (click)="guardaimagen()">
+          </div>
+        </swiper-slide>        
+    </swiper-container>    
+    </div>
+    
+  </div>
+  <br *ngIf="unprod.imagenes==='' || unprod.imagenes===null">
+  <ion-row class="cliente">
+    <ion-col size="7" (click)="copiarprecio(unprod)">
+      Precio $ {{unprod.precioventa}}
+    </ion-col>
+    <ion-col size="5" style="text-align: right;">
+      Comisión $ {{unprod.comision}}
+    </ion-col>
+  </ion-row>
+  <div class="descripcion" (click)="copiardesc(unprod)">
+    <!-- Texto descriptivo del producto elegido ue se promocionará por redes -->
+     {{unprod.descripcion}}
+  </div>
+
+<ion-input #link class="linkoculto"></ion-input>
+
+<ion-item class="linknormal">
+  <ion-label>
+    <div >Link normal: </div>
+     <a [href]="linklargo" target="_blank">{{linklargo}}</a>
+  </ion-label>
+ <ion-badge (click)="copiarlinknormal()" slot="end">Copiar</ion-badge>
+  <br>
+</ion-item>
+
+<ion-item class="linkcorto">
+  <ion-label>
+    Link corto: <ion-badge *ngIf="linkcorto===''" (click)="apiacortalink()" color="success">Crear</ion-badge><span *ngIf="linkcorto!==''"><a [href]="linkcorto">{{linkcorto}}</a></span><br>
+  <div style="margin-top:14px;" *ngIf="linkcorto!==''">
+    <ion-button color="secondary" size="small" shape="round" (click)="copiarlink(linkcorto)">Copia</ion-button>
+    <ion-button color="success" size="small" shape="round" (click)="compartir(fotomarco,unprod)">Comparte</ion-button>
+    <ion-button color="dark" size="small" shape="round" (click)="marketplace()">marketplace</ion-button> 
+  </div>
+  </ion-label>
+  
+</ion-item>
+<ion-item class="linkcortocupon">
+  <ion-label>
+    <p>Link + descuento</p>
+    <div>
+      <ion-button color="light" size="small" shape="round" (click)="cupon()">Crear descuento:</ion-button>
+      <span><a [href]="linkcortomascupon" *ngIf="linkcortomascupon!==''">{{linkcortomascupon}}</a></span>
+    </div>
+    <!-- <ion-badge color="success" (click)="copiarcupon(unprod)" *ngIf="cupongenerado!==''">{{cupongenerado}}</ion-badge> -->
+    
+  </ion-label>
+  <ion-button color="secondary" size="small" shape="round" (click)="copiarlinkcuponcorto()" *ngIf="linkcortomascupon!==''">Copiar</ion-button>
+</ion-item>
+<ion-item class="linkcorto" *ngIf="!mitienda">
+  <ion-label>
+    <ion-button (click)="anadiramitienda()" color="warning" shape="round">Añadir a mi tienda</ion-button>
+  </ion-label>
+</ion-item>
+<br><br><br>
+<!-- <ion-footer>
+  <ion-button color="danger" expand="block" (click)="cierra()" >CERRAR</ion-button>
+</ion-footer> -->

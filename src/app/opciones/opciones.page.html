@@ -1,0 +1,83 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+      <ion-button (click)="abretienda()">
+        <ion-icon name="storefront-outline" size="large" ></ion-icon>
+      </ion-button>
+      <ion-button routerLink="/notificaciones">
+        <ion-icon name="notifications" ></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>Opciones</ion-title>
+    <ion-buttons slot="end" >
+      {{iniciales}}
+      <ion-button (click)="abreperfil()">
+        <ion-icon name="person-circle" size="large"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+<ion-list>
+  <ion-item>
+    <ion-grid>
+      <ion-row>
+        <ion-col size="6">
+          <ion-button routerLink="/saldos" color="light">Saldos por código/nombre</ion-button>
+        </ion-col>
+        <ion-col size="6">
+          <ion-button routerLink="/comisiones" color="light">Comisiones Sin Cobrar</ion-button>
+        </ion-col>
+      </ion-row>
+      <ion-row>
+        <ion-col size="6">
+          <ion-button routerLink="/comcobradas" color="light">Comisiones Cobradas</ion-button>
+        </ion-col>
+        <ion-col size="6">
+          <ion-button routerLink="/ventassinvendedor" color="light">Ventas Sin Vendedor</ion-button>
+        </ion-col>
+      </ion-row>
+      <ion-row>
+        <ion-col size="6">
+          <ion-button routerLink="/clientes" color="light">Clientes</ion-button>
+        </ion-col>
+        <ion-col size="6">
+          <ion-button routerLink="/cupones" color="light">Cupones</ion-button>
+        </ion-col>
+      </ion-row>
+      <ion-row>
+        <!-- <ion-col size="6">
+          <ion-button routerLink="/reservas" color="light">Reservaciones</ion-button>
+        </ion-col> -->
+        <ion-col size="6">
+          <ion-button routerLink="/tiendaweb" color="medium"><ion-icon name="storefront" color="light"></ion-icon>Tienda WEB</ion-button>
+        </ion-col>
+        <ion-col size="6">
+          <ion-button routerLink="/marcas" color="light">Saldos por Marca</ion-button>
+        </ion-col>
+        
+      </ion-row>
+      <ion-row>
+        <ion-col size="6">
+          <ion-button routerLink="/topcomisionimg" color="light"><ion-icon name="diamond" color="warning" size="large"></ion-icon> Top comisiones con foto</ion-button>
+        </ion-col>
+        <ion-col size="6">
+          <ion-button routerLink="/topcomisionsinimg" color="light"><ion-icon name="diamond" color="warning" size="large"></ion-icon> Top comisiones SIN foto</ion-button>
+        </ion-col>
+      </ion-row>
+      <ion-row>
+        <ion-col size="6">
+          <ion-button routerLink="/saldoslink" color="light"><ion-icon name="link" color="warning" ></ion-icon>  Saldos Link</ion-button>
+        </ion-col>
+      </ion-row>
+      <ion-row *ngIf="usractual.rol==='Administradores'">
+        <ion-col size="6">
+          <ion-button routerLink="/carritosclientes" color="dark"><ion-icon name="link" color="warning" ></ion-icon>  En linea</ion-button>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </ion-item>
+</ion-list>
+</ion-content>

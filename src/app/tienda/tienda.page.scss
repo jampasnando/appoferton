@@ -1,0 +1,186 @@
+ion-toolbar{
+    --background:black;
+    color:gold;
+}
+ion-content{
+    --background:linear-gradient(black,darkslategray,black);
+    color:gold;
+}
+ion-footer{
+    background: black;
+    display: flex;
+    align-items: center;
+    border-top: 3px solid darkolivegreen;
+}
+swiper-container {
+    margin-left: 1em;
+    margin-right: 1em;
+    height: 100%;
+  }
+
+  swiper-slide {
+    display: flex;
+    align-items: center;
+    // justify-content: center;
+    flex-direction: column;
+    border-radius: 18px;
+    // border:1px solid lightgray;
+    // min-height: 25em;
+    height: auto;
+    overflow: hidden;
+    background:black;
+    // border:2px solid olivedrab;
+    border:2px solid orange;
+    img{
+        border-radius: 18px;
+        overflow: hidden;
+    }
+    ion-item{
+      color:gold;
+      width: 100%;
+      --background:black;
+      border-bottom: 1px solid darkslategray;
+      font-variant:all-small-caps;
+    }
+  }
+  ion-segment{
+    --background:darkolivegreen;
+  }
+.swiper-zoom-container{
+  height: auto;
+}
+ion-badge{
+    position:absolute;
+    top:3px;
+    right:3px;
+    z-index: 100;
+}
+.labeldeposito{
+    color:antiquewhite;
+    display: flex;
+    justify-content: space-between;
+    span::nth-child(2){
+      color:lightgray;
+    }
+}
+ion-searchbar{
+    --background:black;
+    border: 1px solid olivedrab;
+    border-radius: 12px;
+    --color: white;
+    --icon-color:white;
+    --clear-button-color:white;
+}
+ion-popover{
+  ion-item{
+    line-height: 0.9em;
+    --min-height: 1.8em;
+    font-size: 0.8em;
+    --background:gold;
+  }
+  ion-list{
+    background:black;
+  }
+}
+ion-popover.vendedores{
+  ion-item{
+    line-height: 0.9em;
+    --min-height: 1.8em;
+    font-size: 0.8em;
+    --background:lemonchiffon;
+  }
+  ion-list{
+    background:green;
+    border-radius: 15px;
+    ion-list-header{
+      color: white;
+    }
+    ion-item{
+      ion-icon{
+        background: limegreen;
+        border-radius: 25px;
+        padding: 5px;
+        margin: 4px;
+      }
+      ion-label{
+        font-variant:all-small-caps;
+      }
+    }
+  }
+}
+.divrelleno{
+  height: 1em;
+    // background: darkolivegreen;
+    background: orange;
+    width: 100%;
+    z-index: 100;
+    position:absolute;
+    bottom: 0;
+}
+ion-grid{
+  --ion-grid-column-padding:0;
+}
+@keyframes glow {
+  from {
+    box-shadow: 0 0 2px -2px #fcea46;
+  }
+  to {
+    box-shadow: 0 0 2px 2px #fcea46;
+  }
+}
+.carritobrilla{
+  animation: glow 1s infinite alternate;
+  // border-radius: 10px 10px;
+}
+.carro{
+  display: var(--displayicon);
+  color:var(--coloricon);
+  position:absolute;
+  border-radius: 10px;
+  padding: 4px;
+  top:var(--topicon);
+  left:var(--lefticon);
+  z-index: 100;
+  animation: mueveicon 2s;
+}
+@keyframes mueveicon {
+  from {
+    top:var(--topicon);
+    right:var(--righticon);
+    background:green;
+  }
+  to {
+    top:0.3em;
+    right:0.5em;
+    display:none;
+    background: black;
+  }
+  
+}
+.preciov{
+    font-weight: bold;
+    font-size: 1.4em;
+    color: greenyellow;
+}
+.whats{
+  position: absolute;
+    bottom: 5em;
+    right: 10px;
+    background: limegreen;
+    border-radius: 25px;
+    padding: 10px;
+    display: flex;
+    z-index: 900;
+}
+.codprod{
+  color:darkgray;
+  border:1px solid gray;
+  border-radius: 7px;
+  padding: 0 4px;
+}
+.itemvendedor{
+  --padding-start: 0;
+}
+.cuerposlide{
+  overflow: hidden;
+}

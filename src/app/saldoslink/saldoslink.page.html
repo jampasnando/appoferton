@@ -1,0 +1,47 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button routerLink="/opciones">
+        <ion-icon name="apps-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>Saldos + Link</ion-title>
+  </ion-toolbar>
+  <ion-select (ionChange)="cambiadep()" placeholder="(Elije Deposito)" [(ngModel)]="deposito" interface="action-sheet" mode="ios">
+    <ion-select-option *ngFor="let undepot of depositos" value="{{undepot.id}}">{{undepot.nombre}}</ion-select-option>
+  </ion-select>
+<ion-item class="buscador" lines="none"  >
+  <ion-input #texto placeholder="Buscar..." (ionChange)="cambiabusca($event)"></ion-input>
+  <ion-icon name="close" (click)="cierrabuscar()" *ngIf="texto.value!==''" slot="end"></ion-icon>
+</ion-item>
+</ion-header>
+
+<ion-content #contenido>
+  <ion-list>
+      <ion-item *ngFor="let unprod of listabusqueda;let k=index">
+        <ion-avatar slot="start">
+          <ion-img [src]="urlimages + unprod.imagenes"></ion-img>
+        </ion-avatar>
+        <ion-label>
+          <div (click)="verprod(unprod)">
+            <span class="desc"><span [style]="'padding: 2px;' + ((unprod.cantidad<=0)?'color:red;':'')">#{{unprod.cantidad}}</span> {{unprod.descripcion}}</span>
+            <p>{{unprod.idprod}} | <span style="font-weight: bold;color:blue;">${{unprod.precioventa}}</span> | <span style="font-weight: bold;color:blue;">Comisión:{{unprod.comision}}</span></p>
+            <p>{{unprod.nombre}}</p>
+          </div>
+        </ion-label>
+        <!-- <ion-input type="number" slot="end" [(ngModel)]="unprod.orden" [value]="unprod.orden" class="orden" aria-label="orden"></ion-input> -->
+      </ion-item>
+  </ion-list>
+  <ion-input #link class="linkoculto"></ion-input>
+</ion-content>
+<ion-footer *ngIf="listabusqueda.length>0">
+  <ion-row>
+    <ion-col size="2" style="display: flex;justify-content: center;align-items: center;background: gold;">{{listabusqueda.length}}</ion-col>
+    <ion-col size="8" style="white-space: nowrap;align-items: center;">
+      <div><a [href]="linklargo" target="_blank">{{linklargo}}</a></div>
+    </ion-col>
+    <ion-col size="2">
+      <ion-button color="success" (click)="apiacortalink()"><ion-icon name="link"></ion-icon></ion-button>
+    </ion-col>
+  </ion-row>
+</ion-footer>

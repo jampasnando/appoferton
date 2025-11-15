@@ -1,0 +1,129 @@
+<ion-header >
+  <ion-toolbar mode="ios">
+    <ion-buttons slot="start">
+      <ion-menu-button  color="warning"></ion-menu-button>
+      <ion-button *ngIf="usractual.id!==''" [routerLink]="'/opciones'" >
+        <ion-icon name="construct-outline" color="light" size="large"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    
+    <ion-title (click)="eligedep()">
+      <ion-button color="warning" size="small" style="font-size: 1em;">{{nombredepactual}}</ion-button>
+    </ion-title>
+    <ion-button slot="end" color="dark" (click)="abrecarrito()" size="small">
+      <ion-icon name="cart-outline" color="warning" size="large"></ion-icon>
+    </ion-button>
+    <ion-badge color="warning" *ngIf="carrito.length>0" class="carritobrilla">{{carrito.length}}</ion-badge>
+  </ion-toolbar>
+  
+</ion-header>
+
+<ion-content [fullscreen]="true" id="contenido">
+  <ion-header collapse="condense">
+    <!-- <ion-toolbar>
+      <ion-title size="large">Mapa</ion-title>
+    </ion-toolbar> -->
+  </ion-header>
+  <ion-grid>
+    <ion-row>
+      <ion-col no-padding>
+        <ion-button expand="block" size="small" color="light" id="marcas">Marcas</ion-button>
+      </ion-col>
+      <ion-col no-padding>
+        <ion-button expand="block" size="small" color="light" (click)="mapa()">Dirección</ion-button>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+    
+  
+  <swiper-container  direction="vertical" grab-cursor="true" #swiper slides-per-view="1.2" space-between="10" zoom="true">
+    <swiper-slide *ngFor="let unprod of lista,let i=index" >
+      <div class="cuerposlide">
+          <div class="swiper-zoom-container">
+            <img [src]="urlimages + unprod.imagenes" alt="" loading="lazy">
+          </div>
+          <!-- <ion-item>
+            <ion-label>{{unprod.marca}}</ion-label>
+          </ion-item> -->
+           <ion-item>
+            <ion-label>{{unprod.descripcion}}</ion-label>
+          </ion-item>
+          <ion-item>
+            <ion-label class="preciov">Bs. {{unprod.precioventa}}</ion-label>
+            <ion-button slot="end" color="dark" (click)="anadir(unprod,$event)" class="carritobrilla">
+              <ion-icon name="cart-outline" color="warning" size="large" ></ion-icon><span style="color:yellow;">Comprar</span>
+            </ion-button>
+          </ion-item>
+         
+          <ion-item>
+            <ion-label class="labeldeposito">
+              <span>{{nombredepactual}}</span>
+              <span class="codprod" (click)="compartir(unprod)"><ion-icon name="share-social"></ion-icon>&nbsp;{{unprod.idprod}}</span>
+              <!-- <ion-chip color="secondary">{{unprod.idprod}}</ion-chip> -->
+            </ion-label>
+          </ion-item>
+          <div class="divrelleno"></div>  
+      </div>
+      
+    </swiper-slide>
+  </swiper-container>
+  <ion-popover trigger="marcas" [dismissOnSelect]="true">
+    <ng-template>
+      <ion-content>
+        <ion-list>
+          <ion-item [button]="true" [detail]="false" (click)="marca='Marca';obtieneprodstienda()">Todas</ion-item>
+          <ion-item [button]="true" [detail]="false" *ngFor="let unamarca of marcas;let j=index" (click)="filtramarca(unamarca)">{{unamarca.marca}} ({{unamarca.cant}})</ion-item>
+        </ion-list>
+      </ion-content>
+    </ng-template>
+  </ion-popover>
+
+  <a [href]="hrefwhats" target="_blank" style="display: none;" #linkwhats></a>
+
+   <div class="whats" id="vendedores">
+    <ion-icon name="logo-whatsapp" size="large" color="light"></ion-icon>
+   </div>
+
+   <ion-popover trigger="vendedores" [dismissOnSelect]="false" class="vendedores">
+    <ng-template>
+      <ion-content>
+        <ion-list>
+          <ion-list-header>
+            <ion-label style="display: flex;justify-content: space-between;">
+              <span>Chatea con...</span>
+              <!-- <span style="margin-right: 1em;">
+                  <ion-icon name="refresh" size="large" color="light" (click)="obtienevendedoresrandom(true)"></ion-icon>
+              </span> -->
+            </ion-label>
+          </ion-list-header>
+          <ion-item [button]="true" *ngFor="let unvendedor of vendedores" (click)="eligevendedor(unvendedor)" class="itemvendedor">
+              <ion-icon slot="start"  name="logo-whatsapp" color="light" ></ion-icon>
+            <ion-label>
+              {{unvendedor.nombre}}
+            </ion-label>
+          </ion-item>
+        
+        </ion-list>
+      </ion-content>
+    </ng-template>
+  </ion-popover>
+
+</ion-content>
+<ion-footer>
+  <ion-searchbar
+  show-cancel-button="focus"
+  mode="ios"
+  clear-icon="close"
+  cancel-button-text=""
+  placeholder="Buscar..."
+  (ionChange)="buscar($event)"
+  #txtbuscar
+  (ionClear)="cancelabusqueda()"
+  maxlength="20"
+  minlength="2"
+></ion-searchbar>
+<ion-button (click)="irafacebook()" color="dark"><ion-icon name="logo-facebook" ></ion-icon></ion-button>
+<ion-button (click)="irainstagram()" color="dark"><ion-icon name="logo-instagram" ></ion-icon></ion-button>
+<ion-button (click)="iratiktok()" color="dark"><ion-icon name="logo-tiktok" ></ion-icon></ion-button>
+</ion-footer>
+<ion-icon name="cart-outline" color="warning" size="large" class="carro" ></ion-icon>

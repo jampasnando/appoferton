@@ -35,3 +35,201 @@
 /* @import "@ionic/angular/css/palettes/dark.always.css"; */
 /* @import "@ionic/angular/css/palettes/dark.class.css"; */
 @import "@ionic/angular/css/palettes/dark.system.css";
+ion-modal.cssmodalfoto{
+
+    &.bottom {
+        align-items: flex-end;
+    }
+
+    // --height: auto;
+    padding:10px;
+    .ion-page {
+        position: relative;
+        display: block;
+        contain: content;
+        background: lemonchiffon;
+        border:1px solid brown;
+        
+        .inner-content {
+            // max-height: 80vh;
+            overflow: auto;
+            padding: 10px;
+        }
+    }
+    &::part(content){
+        box-shadow: 3px 3px 6px 2px #808080b0;
+    }
+}
+ion-modal.csscupon{
+
+    &.bottom {
+        align-items: flex-end;
+    }
+
+    --height: auto;
+    padding:15px;
+    .ion-page {
+        position: relative;
+        display: block;
+        contain: content;
+        background:#3dc2ff;
+        border:1px solid brown;
+        color:white;
+        .inner-content {
+            max-height: 80vh;
+            overflow: auto;
+            padding: 10px;
+        }
+    }
+    &::part(content){
+        box-shadow: 3px 3px 6px 2px #808080b0;
+    }
+    &::part(backdrop){
+        --box-shadow: 0 28px 48px rgba(0, 0, 0, 0.4);
+        --backdrop-opacity:0.3;
+    }
+}
+.cssalerta1{
+    --background: linear-gradient(to right,#f8b500,#fceabb);
+    color:black;
+    font-weight: bold;
+    &::part(button){
+        background-color:red;
+        border-radius: 6px;
+    }
+}
+.ventana{
+    --height:95%;
+    --width:97%;
+    --background:lightgray;
+    ion-toolbar{
+        --background:gold;
+    }
+}
+.cssbuscador{
+    --height:80%;
+    --width:98%;
+    --border-radius:10px;
+}
+ion-modal.cssformucobro{
+
+    &.bottom {
+        align-items: flex-end;
+    }
+
+    --height: auto;
+    padding:20px;
+    .ion-page {
+        position: relative;
+        display: block;
+        contain: content;
+        background: lemonchiffon;
+        .inner-content {
+            max-height: 80vh;
+            overflow: auto;
+            padding: 10px;
+            ion-input,ion-select{
+                border:1px solid silver;
+            }
+            ion-input{
+                text-align: right;
+                --padding-end: 5px;
+            }
+        }
+        ion-toolbar{
+            --background:gold;
+        }
+    }
+    div[role=dialog]{
+        box-shadow: 4px 5px 4px silver;
+    }
+}
+.cssanadircarrito{
+    --background: linear-gradient(darkorange,orange,#ffd200);;
+    color:black;
+    font-weight: bold;
+    font-variant: small-caps;
+    font-size: 1em;
+}
+ion-modal.csspago{
+    &.bottom {
+        align-items: flex-end;
+    }
+
+    --height: auto;
+    padding:10px;
+    .ion-page {
+        position: relative;
+        display: block;
+        contain: content;
+        background: lemonchiffon;
+        border-radius: 12px;
+        border: 2px solid gold;
+        .inner-content {
+            max-height: 90vh;
+            overflow: auto;
+            padding: 10px;
+            // ion-input,ion-select{
+            //     border:1px solid silver;
+            // }
+            // ion-input{
+            //     text-align: right;
+            //     --padding-end: 5px;
+            // }
+        }
+        ion-toolbar{
+            --background:gold;
+        }
+    }
+    &::part(content){
+        --background:transparent;
+    }
+    &::part(backdrop){
+        --box-shadow: 0 28px 48px rgba(0, 0, 0, 0.4);
+        --backdrop-opacity:0.3;
+    }
+}
+ion-action-sheet.csseligedep .action-sheet-group {
+    background: gold;
+    color:black;
+}
+ion-action-sheet.csseligedep .action-sheet-button,
+ion-action-sheet.csseligedep .action-sheet-button.ion-focused {
+  color: #000000;
+}
+ion-toast.cssnadahallado{
+    --background:red;
+    color:white;
+}
+ion-modal.cssdetallecompra{
+    --height: 80%;
+    padding:10px;
+
+}
+ion-modal.cssInfo{
+    --backdrop-opacity:0 !important;
+    --background:transparent;
+    &.bottom {
+      align-items: flex-end;
+    }
+    --height: auto;
+    --width:90%;
+    div[role=dialog]{ 
+      border-radius: 30px;
+      width: 80%;
+      box-shadow: 3px 4px 4px silver;
+    }
+    .ion-page {
+      position: relative;
+      display: block;
+      contain: content;
+      // background: radial-gradient(circle, violet 0%, purple 100%);
+      .inner-content {
+          max-height: 80vh;
+          // padding: 2px;
+          // border:6px solid black;
+          // border-radius: 40px;
+          overflow: hidden;
+      }
+    }
+  }

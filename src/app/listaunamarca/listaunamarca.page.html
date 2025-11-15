@@ -1,0 +1,37 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>{{marca}}</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="cierra()"><ion-icon name="close-circle-outline" size="large"></ion-icon></ion-button>
+    </ion-buttons>
+    
+  </ion-toolbar>
+  <div class="buscador">
+    <ion-input #texto placeholder="producto..." [(ngModel)]="txtbuscar"></ion-input>
+    <ion-button (click)="cambiabusca()" size="small" color="dark">
+      <ion-icon name="search"></ion-icon>Buscar
+    </ion-button>
+    <ion-icon name="close" (click)="borrar()" *ngIf="txtbuscar!==''" size="large" color="danger"></ion-icon>
+    
+  </div>
+</ion-header>
+
+<ion-content>
+  <div *ngIf="listado.length===0 && txtbuscar===''">Cargando datos....</div>
+  <ion-list>
+    <ion-item *ngFor="let unprod of listado"  [style]="unprod.deposito!==dep?'--background:whitesmoke;color:gray;':''">
+      <ion-label >
+        <div (click)="verprod(unprod)">
+          <ion-icon name="image" *ngIf="unprod.imagenes!=='' && unprod.imagenes!==null" color="primary" ></ion-icon><span class="desc"> {{unprod.descripcion}}</span>
+          <p>{{unprod.idprod}} | <span style="font-weight: bold;color:blue;">${{unprod.precioventa}}</span> | <span style="font-weight: bold;color:blue;">Comisión:{{unprod.comision}}</span></p>
+          <p>{{unprod.nombre}}</p>
+        </div>
+        <!-- <p><ion-button size="small" color="warning" (click)="asignaimagen(unprod)" *ngIf="rol==='editor'">poner imagen</ion-button></p> -->
+        
+      </ion-label>
+      
+      <div slot="end">#{{unprod.cantidad}}</div>
+     
+    </ion-item>
+  </ion-list>
+</ion-content>

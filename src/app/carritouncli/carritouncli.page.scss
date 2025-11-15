@@ -1,0 +1,82 @@
+ion-toolbar{
+    --background:linear-gradient(orange,gold);
+}
+ion-content{
+    --background:linear-gradient(gold,lemonchiffon);
+}
+.total{
+    --background:transparent;
+    --inner-padding-end:0;
+}
+.chiptotal{
+    background: gold;
+    border: 1px solid sandybrown;
+    font-weight: bold;
+    font-size: 1em;
+}
+.descripcion{
+    font-variant: all-small-caps;
+}
+.borrar{
+    margin-right:10px;
+}
+.cupon{
+    position: absolute;
+    top:0;
+    right:5px;
+    
+}
+.itemcompra{
+    ion-label{
+        font-size: 0.8em;
+    }
+    & ::part(native).item-inner{
+        padding: 10px;
+    }
+    --inner-padding-end:0;
+}
+.masx{
+    border: 1px solid gray;
+    border-radius: 25px;
+    display: flex;
+}
+
+.cantidad{
+    border-radius: 25px;
+    display: flex;
+    padding: 3px 7px;
+    justify-content: space-between;
+    width: 5em;
+    border: 1px solid tomato;
+    font-size: 1.2em;
+    // margin-left: 1em;
+    span{
+        font-weight: bold;
+    }
+}
+
+#iconocarrito{
+    margin-left: 5px;
+    border-radius: 50%;
+    padding: 4px;
+    background:black;
+}
+.btncerrar{
+    border: 1px solid white;
+    color:red;
+}
+.precioventa{
+    // width: 3em;
+    border: 1px solid lightgray;
+    font-size: 0.9em;
+    --padding-start: 3px;
+    --padding-end: 3px;
+    margin-right: 3px;
+}
+.rebajado{
+    text-decoration: line-through;
+}
+ion-title{
+    font-size: 0.9em;
+    font-weight: bold;
+}

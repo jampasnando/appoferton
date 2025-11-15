@@ -1,0 +1,24 @@
+<div class="inner-content" *ngIf="contenido!==''">
+  <div class="cerrar" (click)="cerrar()"><ion-icon name="close-circle" size="large" color="dark"></ion-icon></div>
+  <div style="height:2em;"></div>
+  <div class="anunciante" >
+    <div class="divimagen">
+      <ion-img src="../../assets/oferton.png" class="logo"></ion-img>
+    </div>
+    <div class="mensaje">
+      <ion-list>
+        <ion-item *ngFor="let unanotif of listanotificaciones" lines="inset">
+          <ion-label>
+            <div class="titulo" [innerHTML]="unanotif.title"></div>
+            <div class="cuerpo" [innerHTML]="unanotif.body"></div>
+          </ion-label>
+        </ion-item>
+      </ion-list>
+      
+    </div>
+  </div>
+  <div [innerHTML]="contenido">
+    
+  </div>
+  
+</div>

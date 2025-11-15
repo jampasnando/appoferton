@@ -1,0 +1,20 @@
+ion-toolbar{
+    --background:linear-gradient(to right, black 40%,rgb(102, 100, 100));
+    color:white;
+}
+.orden{
+    text-align: center;
+    max-width: 2em;
+    background: lightgray;
+    padding: 0;
+}
+.desc{
+    font-size: 0.8em;
+}
+.titulo{
+    display: flex;
+    justify-content: space-between;
+    background: darkgray;
+    font-weight: bold;
+    padding: 2px 5px;
+}

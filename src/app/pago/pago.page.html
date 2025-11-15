@@ -1,0 +1,50 @@
+<div class="inner-content">
+  <ion-header>
+    <ion-input label="Nombre:" [(ngModel)]="nombre" autofocus="true" #inputnombre [disabled]="btncomprobar"></ion-input>
+    <div style="display: flex;">
+      <ion-input label="Celular:" type="number" [(ngModel)]="celular" [disabled]="btncomprobar"></ion-input>
+      <ion-input label="NIT/CI:" type="number" [(ngModel)]="nit" [disabled]="btncomprobar"></ion-input>
+    </div>
+    <div class="totalapagar"><span class="elija">Total a pagar:</span><span style="font-weight: bold; font-size: 1.2em;" > Bs{{total}}</span></div>
+    <hr>
+    <div>
+      <ion-button (click)="cambiaopcion('qr')" expand="block" color="success" [disabled]="qr"><ion-icon name="qr-code-sharp"></ion-icon>&nbsp;Generar QR</ion-button>
+      <!-- <ion-button (click)="saludo()">Saludo</ion-button> -->
+      <!-- <ion-radio-group (ionChange)="cambiaopcion($event)" >
+        <ion-radio value="qr" aria-label="Custom checkbox" [disabled]="btncomprobar">QR</ion-radio>
+        <ion-radio value="trans" aria-label="Custom checkbox" [disabled]="btncomprobar">Transferencia</ion-radio>
+      </ion-radio-group> -->
+    </div>
+    <ion-badge class="cerrar" color="danger" (click)="cierra()"><ion-icon name="close" size="large"></ion-icon></ion-badge>
+  </ion-header>
+  <div class="qr" *ngIf="qr">
+    <ion-img [src]="imagenqrapi" (click)="guardaqr()"></ion-img>
+  </div>
+  <!-- <div class="transferencia" *ngIf="transf">
+    Número de cuenta: {{config.nrocuenta}}
+    <p>{{config.banco}}</p>
+    <p>A nombre de: {{config.titularcuenta}}</p>
+  </div> -->
+  <ion-button color="secondary" *ngIf="qr" expand="block" shaped="round" (click)="comprobar()" class="btncomprobar" [disabled]="btncomprobar">
+    <span id="inter" style="font-weight: bold;color:black;font-size: 1.3em;"></span>
+    <!-- <ion-spinner color="danger" *ngIf="btncomprobar"></ion-spinner> -->
+    &nbsp;Comprobar mi pago
+  </ion-button>
+  <h4 style="width: 100%;color:limegreen;text-align: center;font-weight: bold;" *ngIf="envianos">* PAGO VERIFICADO *</h4>
+  <div class="envianos" *ngIf="envianos">
+    
+    <a href="https://ferreteriaoferton.com/public/garantias/27092024_121001.pdf" class="garantia"><ion-icon name="arrow-down-circle-outline" color="success" size="large"></ion-icon>&nbsp;Garantia</a>
+    <a href="https://api.whatsapp.com/send?phone=59177939732" target="_blank" class="whats"><ion-icon name="logo-whatsapp" size="large" color="success"></ion-icon></a>
+    <!-- Tu token de compra es:<br> <span style="color:orange;font-weight: bold;">{{token}}</span>
+    <div>
+      Toca este botón y envíanos tu comprobante de pago:
+      <div style="text-align: center;">
+        <a href="https://api.whatsapp.com/send?phone=591{{config.whatsapp}}&text=Mi token de compra es:{{token}}">
+          <ion-button   color="light" class="btnwhatsapp">
+            <ion-icon name="logo-whatsapp"></ion-icon>{{config.whatsapp}}
+          </ion-button>
+        </a>
+      </div>
+    </div> -->
+  </div>
+</div>

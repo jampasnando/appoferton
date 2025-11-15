@@ -1,0 +1,149 @@
+.cerrar{
+    position: absolute;
+    top:0px;
+    right:0px;
+    border-radius: 50% 50%;
+    padding: 4px 10px;
+    background-color: #00000069;
+    font-weight: bolder;
+    font-size: 1.5em;
+    color:white;
+    z-index: 10;
+}
+.divmarcofoto{
+    padding: 5px;
+    position: relative;
+    height: 100%;
+}
+ion-slides{
+    height: 100%;
+}
+.btnpide{
+    margin:auto;
+    font-weight: bold;
+}
+.compartir{
+    position: absolute;
+    top: 4px;
+    right: 2.5em;
+    z-index: 10;
+    color: white;
+    border-radius: 50%;
+    background: brown;
+}
+.reservar{
+    display: flex;
+    // justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid silver;
+    ion-select{
+        height: 1.2em;
+        width: 12em;
+        background: gold;
+        padding: 3px 1em;
+    }
+}
+.cliente{
+    background: gold;
+    padding: 5px;
+    border-radius: 15px;
+   ion-col ion-input{
+        border:1px solid silver;
+    }
+}
+ion-textarea{
+    border:1px solid silver;
+}
+.linkoculto{
+    display: none;
+}
+.cuponcreado{
+    display: flex;
+    align-items: center;
+    ion-text{
+        border: 1px solid lightgray;
+        padding: 5px;
+        font-weight: bold;
+        font-size: 1.5em;
+    }
+}
+swiper-container{
+    width: 100%;
+}
+swiper-slide{
+    display:flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+.descripcion{
+    font-variant: small-caps;
+    font-size: 0.8em;
+    border: 1px solid white;
+    background: lightseagreen;
+    border-radius: 15px;
+    padding: 3px 9px;
+    margin: 3px;
+    color: white;
+    ion-label{
+        font-size: 0.9em;
+    }
+}
+.linknormal{
+    --background: cornsilk;
+    --border-radius: 15px;
+    --border-width: 1px;
+    p{
+        // white-space: ;
+    }
+    ion-label{
+        font-size: 0.9em;
+        white-space: nowrap;
+    }
+}
+.linkcorto{
+    --padding-start: 5px;
+    --padding-end: 0;
+    --background: cornsilk;
+    --border-radius: 15px;
+    --border-width: 1px;
+    margin-top: 14px;
+    ion-label{
+        font-size: 0.9em;
+    }
+    ion-label div{
+        
+        display: flex;
+        justify-content: space-between;
+    }
+    ion-button{
+        --padding-start: 6px;
+        --padding-end: 6px;
+    }
+    div{
+        display: flex;
+        justify-content: space-around;
+    }
+}
+.linkcortocupon{
+    --padding-start: 5px;
+    --padding-end: 0;
+    --background: cornsilk;
+    --border-radius: 15px;
+    --border-width: 1px;
+    margin-top: 14px;
+    ion-label{
+        div{
+            font-size: 0.9em;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+       
+    }
+   
+}
+.fondoverde{
+    background: lightgreen;
+}

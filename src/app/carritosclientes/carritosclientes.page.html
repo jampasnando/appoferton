@@ -1,0 +1,28 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>Carritos Hoy</ion-title>
+    <ion-buttons slot="start">
+      <ion-button routerLink="/opciones">
+        <ion-icon name="apps-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-buttons slot="end">
+      <ion-button color="danger" (click)="borrarcarritospasados()">
+        <ion-icon name="trash" ></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-refresher slot="fixed" (ionRefresh)="cargalistacarritos($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+  <ion-list>
+    <ion-item *ngFor="let uncarrito of listacarritos" (click)="abrecarrito(uncarrito)">
+      <ion-label>
+        <h4>{{uncarrito.fecha}}</h4>
+      </ion-label>
+    </ion-item>
+  </ion-list>
+</ion-content>

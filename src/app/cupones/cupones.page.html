@@ -1,0 +1,30 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button routerLink="/opciones">
+        <ion-icon name="apps-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>Mis cupones</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large">Mis cupones</ion-title>
+    </ion-toolbar>
+  </ion-header>
+  <ion-list>
+    <ion-item *ngFor="let uncupon of listacupones;let i=index" (click)="copiarcupon(uncupon)">
+      <!-- <ion-badge slot="start">{{uncupon.descuento}} </ion-badge> -->
+      <ion-label class="negrita">
+        <span style="font-weight: bold;">{{uncupon.marca}}</span> {{uncupon.descripcion}}
+        <p> Precio:<span> {{uncupon.precioventa}}</span> Descuento: <span>{{uncupon.descuento}} </span>&nbsp; <ion-text>Comisión:{{uncupon.comision - uncupon.descuento}}</ion-text></p>
+        <p><span style="font-weight: bold;">{{uncupon.cupon}}</span> Creado:{{uncupon.fecha_creacion}} </p>
+      </ion-label>
+      <ion-button color="light" (click)="eliminacupon(uncupon)"><ion-icon name="trash-outline" color="danger" ></ion-icon></ion-button>
+    </ion-item>
+  </ion-list>
+  <ion-input #link class="linkoculto"></ion-input>
+</ion-content>

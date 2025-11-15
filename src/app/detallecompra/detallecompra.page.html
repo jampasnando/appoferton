@@ -1,0 +1,26 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>{{unacompra.fecha}}</ion-title>
+    <ion-icon name="close" size="large" color="danger" (click)="cerrar()" slot="end"></ion-icon>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large">detallecompra</ion-title>
+    </ion-toolbar>
+  </ion-header>
+  <ion-list>
+    <ion-item *ngFor="let unprod of productos;let i=index">
+      <ion-label>
+        <p><ion-badge color="medium">{{unprod.cuantos}}</ion-badge>&nbsp;{{unprod.descripcion}}</p>
+        <p>{{unprod.marca}} <ion-badge color="medium"> c/u Bs.{{unprod.preciofinal}}</ion-badge></p>
+      </ion-label>
+      <ion-chip>{{unprod.preciofinal * unprod.cuantos}}</ion-chip>
+    </ion-item>
+  </ion-list>
+  <div class="total" style="width: 100%;text-align: right;font-weight: bold;font-size: 1.5em;padding-right: 1em;margin-top: 7px;">
+    {{total}}
+  </div>
+</ion-content>

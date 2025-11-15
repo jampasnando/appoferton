@@ -1,5 +1,7 @@
 ion-menu ion-content {
-  --background: var(--ion-item-background, var(--ion-background-color, #fff));
+  // --background: var(--ion-item-background, var(--ion-background-color, #fff));
+  --background:linear-gradient(to bottom, black 70%,rgb(84, 82, 82));
+
 }
 
 ion-menu.md ion-content {
@@ -116,4 +118,86 @@ ion-note {
 
 ion-item.selected {
   --color: var(--ion-color-primary);
+}
+.login{
+  // margin:6em 3em;
+  overflow:visible;
+  border-radius: 22px;
+  background: linear-gradient(to bottom,gold,darkorange);
+  // padding: 0 3em;
+  ion-card-header{
+    text-align: center;
+    padding-bottom: 0;
+    color:black;
+  }
+  ion-input{
+    background: white;
+    /* line-height: 1.5em; */
+    text-align: center;
+    margin-bottom: 2px;
+    border-radius: 17px;
+  }
+}
+
+
+ion-icon{
+  background:gray;
+  color:white;
+  padding: 0.5em;
+  height: 1.5em;
+}
+
+ion-content{
+  // --background:linear-gradient(to right top, #9f0606, #c64e00, #e48700, #f8c100, #fffd00)
+  --background:linear-gradient(to bottom, black 70%,rgb(84, 82, 82));
+}
+.salir{
+  width: 100%;
+  text-align: center;
+  position: absolute;
+  bottom: 3em;
+  padding: 0 3em;
+  // display: flex;
+  // align-items: center;
+  // border:0px !important;
+  // ion-icon{
+  //     height: 1.9em;
+  // }
+  
+}
+
+.logo{
+  // width: 5em;
+}
+.codigo{
+  display: flex;
+  justify-content: center;
+}
+.miscompras{
+  width: 100%;
+  padding: 0 3em;
+  ion-button::part(native){
+    background: olivedrab;
+  }
+}
+.avisopass{
+  font-size: 0.8em;
+  width: 100%;
+  text-align: right;
+  color: black;
+  font-style: italic;
+  margin-top: 8px;
+  text-decoration: underline;
+}
+@keyframes glow {
+  from {
+    box-shadow: 0 0 2px -2px #fcea46;
+  }
+  to {
+    box-shadow: 0 0 2px 2px #fcea46;
+  }
+}
+.brilla{
+  animation: glow 1s infinite alternate;
+  // border-radius: 10px 10px;
 }

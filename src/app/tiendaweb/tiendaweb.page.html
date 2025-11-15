@@ -1,0 +1,44 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button routerLink="/opciones">
+        <ion-icon name="apps-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>Tienda WEB</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="titulo">
+    <span>Producto</span><span>Orden</span>
+  </div>
+  <ion-list>
+    <ion-item-sliding *ngFor="let unprod of productos;let k=index" #opciones>
+      <ion-item >
+        <ion-avatar>
+          <ion-img [src]="urlimages + unprod.imagenes"></ion-img>
+        </ion-avatar>
+        <ion-label>
+          <div (click)="verprod(unprod)">
+            <!-- <ion-icon name="image" *ngIf="unprod.imagenes!=='' && unprod.imagenes!==null" color="primary"></ion-icon> -->
+            <span class="desc"><span [style]="'padding: 2px;' + ((unprod.cantidad<=0)?'color:red;':'')">#{{unprod.cantidad}}</span> {{unprod.descripcion}}</span>
+            <p>{{unprod.idprod}} | <span style="font-weight: bold;color:blue;">${{unprod.precioventa}}</span> | <span style="font-weight: bold;color:blue;">Comisión:{{unprod.comision}}</span></p>
+            <p>{{unprod.nombre}}</p>
+          </div>
+        </ion-label>
+        <ion-input type="number" slot="end" [(ngModel)]="unprod.orden" [value]="unprod.orden" class="orden" aria-label="orden" (ionChange)="cambiaorden(unprod)"></ion-input>
+        <!-- <div slot="end">#{{unprod.cantidad}}</div> -->
+      </ion-item>
+      <ion-item-options>
+        <ion-item-option color="light"><ion-icon name="trash" color="danger" size="large" (click)="borrar(unprod,opciones,k)"></ion-icon></ion-item-option>
+      </ion-item-options>
+    </ion-item-sliding>
+  </ion-list>
+  <ion-input #link class="linkoculto"></ion-input>
+
+</ion-content>
+<ion-footer style="display: flex;justify-content: space-between;align-items: center;">
+  <a [href]="linklargo" target="_blank">{{linklargo}}</a>
+  <ion-button (click)="apiacortalink()" size="small" color="success">Acorta</ion-button>
+</ion-footer>

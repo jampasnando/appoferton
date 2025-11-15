@@ -1,0 +1,26 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button routerLink="/opciones">
+        <ion-icon name="apps-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>Ventas Sin Vendedor</ion-title>
+    <!-- <ion-buttons slot="end">
+      <ion-button disabled>Bs.{{total}}</ion-button>
+    </ion-buttons> -->
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+<ion-list>
+  <ion-item *ngFor="let unreg of comisiones" (click)="comparte(unreg)">
+    <ion-label>
+      {{unreg.descripcion}}
+      <p>{{unreg.nombre}} - {{unreg.fecha}}</p>
+      <p style="color:orange">{{unreg.cliente}} - {{unreg.telefono}}</p>
+    </ion-label>
+    <span slot="end">{{unreg?.cuantos * unreg.comision}}</span>
+  </ion-item>
+</ion-list>
+</ion-content>

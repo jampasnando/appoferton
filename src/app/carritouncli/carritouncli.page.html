@@ -1,0 +1,41 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>{{uncarrito.fecha}}</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="cerrar()" class="btncerrar">X</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-list>
+    <ion-item *ngFor="let unitem of productos;let i=index" class="itemcompra">
+      <!-- <ion-icon name="trash" color="danger" slot="start" class="borrar"></ion-icon> -->
+       <div style="width: 3em;">
+         <ion-input type="number" aria-label slot="start"  [(ngModel)]="unitem.preciofinal" class="precioventa" (ionChange)="cambiapreciofinal(unitem)"></ion-input>
+       </div>
+      <ion-label class="descripcion">
+        {{unitem.descripcion}}
+        <!-- <p> -->
+          {{unitem.marca}}
+          <div class="cantidad">
+            <div class="masx">
+              <ion-icon name="remove-outline"></ion-icon>
+            </div>
+            <span>{{unitem.cuantos}}</span>
+            <div class="masx">
+              <ion-icon name="add-outline"></ion-icon>
+            </div>
+          </div>
+          <div >comisión: Bs.{{unitem.comision}}<span *ngIf="unitem.precioventa!==unitem.preciofinal">&nbsp;, c/u Bs.<span class="rebajado">{{unitem.precioventa}}</span></span></div>
+        <!-- </p> -->
+      </ion-label>
+      <ion-chip slot="end" [outline]="true">{{unitem.total}}</ion-chip>
+      <div class="cupon" *ngIf="unitem.cupon!==undefined"><ion-icon name="pricetag" color="success"></ion-icon></div>
+    </ion-item>
+  </ion-list>
+  <ion-item class="total">
+    <ion-label></ion-label>
+    <ion-chip color="dark" class="chiptotal">Total Bs.{{total}}</ion-chip>
+  </ion-item>
+</ion-content>

@@ -1,0 +1,43 @@
+.cerrar{
+    position: absolute;
+    right:0;
+    top: 0;
+    ion-icon{
+        height: 1.5em;
+        width: 1.5em;
+        // opacity: 0.8;
+    }
+}
+.anunciante{
+    width: 100%;
+    height: 100%;
+    background: yellow;
+    border: 6px solid yellow;
+    border-radius: 1em;
+    overflow: hidden;
+}
+.logo{
+    width: 4em;
+    float: left;
+    border-radius: 0 0 5px 0;
+    position: relative;
+}
+.cuerpo{
+    // padding: 7px 7px 7px 4.5em;
+    // font-family: cursive;
+}
+.divimagen{
+   
+}
+.titulo{
+    font-weight: bold;
+    font-variant: all-petite-caps;
+    color: gray;
+}
+ion-list{
+    background: transparent;
+    ion-item{
+        --background:transparent;
+        --border-color:darkkhaki;
+    }
+}

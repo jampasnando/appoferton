@@ -1,0 +1,92 @@
+ion-header{
+    padding:10px 5px;
+}
+ion-radio::part(container) {
+    width: 30px;
+    height: 30px;
+  
+    border-radius: 8px;
+    border: 2px solid #ddd;
+  }
+  
+  ion-radio::part(mark) {
+    background: none;
+    transition: none;
+    transform: none;
+    border-radius: 0;
+  }
+  
+  ion-radio.radio-checked::part(container) {
+    background: limegreen;
+    border-color: transparent;
+  }
+  
+  ion-radio.radio-checked::part(mark) {
+    width: 6px;
+    height: 10px;
+  
+    border-width: 0px 2px 2px 0px;
+    border-style: solid;
+    border-color: #fff;
+  
+    transform: rotate(45deg);
+  }
+  ion-radio-group{
+    display: flex;
+    justify-content: space-between;
+  }
+  .elija{
+    font-variant: all-small-caps;
+  }
+  .transferencia{
+    margin-top:1em;
+  }
+  .envianos{
+    border: 1px solid lightgray;
+    padding: 0.5em;
+    font-size: 0.9em;
+    border-radius: 12px;
+    margin-top: 1em;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    & a:first-child{
+      font-size: 1.2em;
+    }
+    .whats{
+      border: 1px solid lime;
+      padding: 7px;
+      border-radius: 25px;
+    }
+  }
+  .cerrar{
+    position:absolute;
+    top:-0.5em;
+    right:0;
+    z-index: 5000;
+  }
+  ion-button.btncomprobar::part(native){
+    background:lightseagreen;
+  }
+  ion-button.btnwhatsapp::part(native){
+    background:limegreen;
+    color:white;
+  }
+  .transferencia{
+    font-variant: all-small-caps;
+  }
+  .garantia{
+    border: 1px solid lime;
+    padding: 4px 10px;
+    text-decoration: none;
+    border-radius: 10px;
+    color: green; 
+    display: flex;
+    align-items: center;
+  }
+  .totalapagar{
+    border-top: 1px solid gray;
+    padding-top: 3px;
+    width:100%;
+    text-align: right;
+  }

@@ -1,0 +1,63 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button routerLink="/opciones">
+        <ion-icon name="apps-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>Saldos</ion-title>
+  </ion-toolbar>
+  <ion-select (ionChange)="cambiadep()" placeholder="(Elije Deposito)" [(ngModel)]="deposito" interface="action-sheet" mode="ios">
+    <ion-select-option *ngFor="let undepot of depositos" value="{{undepot.id}}">{{undepot.nombre}}</ion-select-option>
+  </ion-select>
+  <div class="divbusqueda" [hidden]="!buscar" id="divb">
+    <ion-list>
+      <ion-item *ngFor="let unbuscado of listabusqueda" (click)="eligebuscado(unbuscado)">
+        <ion-label>#{{unbuscado.cantidad}} {{unbuscado.descripcion}} | {{unbuscado.marca}}</ion-label>
+      </ion-item>
+    </ion-list>
+  </div>
+<ion-item class="buscador" lines="none"  >
+  <ion-input #texto placeholder="Buscar..." (ionChange)="cambiabusca($event)"></ion-input>
+  <ion-icon name="close" (click)="cierrabuscar()" *ngIf="texto.value!==''" slot="end"></ion-icon>
+  <!-- <ion-button slot="end" (click)="nuevoprod('')" >Nuevo</ion-button> -->
+</ion-item>
+<ion-row class="filatitulos" *ngIf="listaventa.length>0">
+  <ion-col>Producto</ion-col>
+  <ion-col style="text-align:right">#</ion-col>
+  <ion-col style="text-align:right">Precio</ion-col>
+  <ion-col style="text-align:right">Comisión</ion-col>
+</ion-row>
+</ion-header>
+
+<ion-content #contenido>
+  <ion-grid>
+    <ion-row class="fila" *ngFor="let unprod of listaventa,let key=index" [style.color]="unprod.cantidad>0?'black':'red'">
+      <ion-col >
+        <div (click)="borrar(key)" class="borrar">X</div>
+        <div (click)="abrefoto(unprod)">{{unprod.descripcion}} | {{unprod.marca}}</div>
+      </ion-col>
+      <ion-col>{{unprod.cantidad}}</ion-col>
+      <!-- <ion-col>
+        <div class="cantidadventa" >
+          <ion-input size="3" (ionChange)="cambiacuantos(unprod,$event)" [(ngModel)]="unprod.cuantos" type="number"></ion-input>
+        </div>
+      </ion-col> -->
+      <ion-col>{{unprod.precioventa}}</ion-col>
+      <ion-col>{{unprod.comision}}</ion-col>
+    </ion-row>
+  
+  </ion-grid>
+</ion-content>
+<ion-footer>
+  <ion-list>
+    <ion-item *ngFor="let uno of listabusquedaotrosdep" class="otrodep">
+      <ion-label >
+        {{uno.descripcion}}
+        <p>{{uno.nomdep}}</p>
+       
+      </ion-label>
+      <span slot="end"># {{uno.cantidad}}</span>
+    </ion-item>
+  </ion-list>
+</ion-footer>
